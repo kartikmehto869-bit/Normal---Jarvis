@@ -8,8 +8,10 @@ class Jarvis :
     def model(self ):
         return (f"Model Name: {self.name} \n"f"Version : {self.version}")
 
-    def listen(self , Command ):
-        return(str(Command).lower())
+    def listen(self   ):
+        i=input("listening...")
+        return(i.lower())
+        
 
 assistant=Jarvis()
-print(assistant.listen("HI! JARVIS"))
+print(assistant.listen())
