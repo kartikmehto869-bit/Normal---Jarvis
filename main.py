@@ -18,7 +18,7 @@ class Jarvis :
        
         c=self.listen()
         if c=="hello" or c=="hey jarvis":
-            return(self.hey_Jarvis())
+            return("hey jarvis")
         elif c=="open youtube":
             return("opening youtube ...")
         elif c=="open google":
@@ -43,13 +43,17 @@ class Jarvis :
             e.runAndWait()
             del e
             return(webbrowser.open("https://www.google.com"))
-        elif "hello" or "hey jarvis" in command:
+        elif  "hello" == command or "hey jarvis"== command:
             e.say("HEY how can i help you ... ")
             e.runAndWait()
             del e
             return(self.execution())
         else :
-            return("sorry ! unable to perform this task ...")
+            e.say("sorry ! unable to perform this task ...")
+            e.runAndWait()
+            del e
+            return(self.execution())
+           
         
 
 
