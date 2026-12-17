@@ -4,14 +4,16 @@ class Jarvis :
         self.version="1.001"
 
     def hey_Jarvis(self):
-        print("Welcome , how can I help you ?")
+        return("Welcome , how can I help you ?")
     def model(self ):
         return (f"Model Name: {self.name} \n"f"Version : {self.version}")
 
     def listen(self   ):
         i=input("listening...")
-        return(i.lower())
+        return(i.lower().strip(" "))
+    
     def process_command(self):
+        
         c=self.listen()
         if c=="hello" or c=="hey jarvis":
             return(self.hey_Jarvis())
@@ -21,9 +23,24 @@ class Jarvis :
             return("opening google...")
         else:
             return("sorry ! , I Can't do this right now...")
-        
+    def execution(self):
+        import webbrowser
+        command=self.process_command().strip(" ")
+        if "opening youtube" in command:
+            return(webbrowser.open("https://www.youtube.com"))
+        elif "opening google" in command:
+            return(webbrowser.open("https://www.google.com"))
+        elif "hello" or "hey jarvis" in command:
+            print("hi ! how may I help you! ")
+            return(self.execution())
+        else :
+            return("sorry ! unable to perform this task ...")
         
 
+
+
+
 assistant=Jarvis()
-print(assistant.process_command())
+assistant.execution()
+
 
