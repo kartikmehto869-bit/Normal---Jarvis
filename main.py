@@ -1,3 +1,5 @@
+import sys
+print(sys.executable)
 class Jarvis :
     def __init__(self):
         self.name = "Jarvis"
