@@ -7,6 +7,9 @@ class Jarvis :
         print("Welcome , how can I help you ")
     def model(self ):
         return (f"Model Name: {self.name} \n"f"Version : {self.version}")
+
+    def listen(self , Command ):
+        return(str(Command).lower())
+
 assistant=Jarvis()
-assistant.hey_Jarvis()
-print (assistant.model())
+print(assistant.listen("HI! JARVIS"))
