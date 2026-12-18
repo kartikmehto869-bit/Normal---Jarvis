@@ -11,7 +11,8 @@ class Jarvis :
         return (f"Model Name: {self.name} \n"f"Version : {self.version}")
 
     def listen(self   ):
-        i=input("listening...")
+        from check2 import listen_voice 
+        i=listen_voice()
         return(i.lower().strip(" "))
     
     def process_command(self):
