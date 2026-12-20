@@ -48,6 +48,6 @@ def listen_voice(duration=3, mic_index=9):
         return ""
 
 
-command = listen_voice(mic_index=9)
-print("Returned Text:", command)
+
+
 

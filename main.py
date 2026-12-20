@@ -18,12 +18,14 @@ class Jarvis :
     def process_command(self):
        
         c=self.listen()
-        if c=="hello" or c=="hey jarvis":
+        if c=="hello" or c=="Jarvis":
             return("hey jarvis")
         elif c=="open youtube":
             return("opening youtube ...")
         elif c=="open google":
             return("opening google...")
+        elif c=="play a song":
+            return("song")
         else:
             return("sorry ! , I Can't do this right now...")
     def execution(self):
@@ -49,8 +51,24 @@ class Jarvis :
             e.runAndWait()
             del e
             return(self.execution())
+        elif "song"==command:
+            d={
+    "shape of you": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+    "blinding lights": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
+    "kesariya": "https://www.youtube.com/watch?v=BddP6PYo2gs",
+    "chaleya": "https://www.youtube.com/watch?v=VAdGW7QDJiU",}
+            
+            import random
+            a=list(d.values())
+            
+            e.say("playing a song for you...")
+            e.runAndWait()
+            del e
+            webbrowser.open(a[random.randint(1,len(a))])
+
+        
         else :
-            e.say("sorry ! unable to perform this task ...")
+            e.say("sorry ! unable to take action ...")
             e.runAndWait()
             del e
             return(self.execution())
