@@ -64,13 +64,14 @@ class Jarvis :
             del e
             return(self.execution())
         elif "song"==command:
-            d={"Barsaat":"https://www.youtube.com/watch?v=Lp1KuI4E1xk&list=RDLp1KuI4E1xk&start_radio=1","shape of you": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
-                "blinding lights": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
-                "kesariya": "https://www.youtube.com/watch?v=BddP6PYo2gs",
-                "chaleya": "https://www.youtube.com/watch?v=VAdGW7QDJiU", }
+            song={"Guzaarish":"https://www.youtube.com/watch?v=CEbB9kdu8ng",
+            "Barsaat":"https://www.youtube.com/watch?v=Lp1KuI4E1xk&list=RDLp1KuI4E1xk&start_radio=1","shape of you": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+            "blinding lights": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
+            "kesariya": "https://www.youtube.com/watch?v=BddP6PYo2gs",
+            "chaleya": "https://www.youtube.com/watch?v=VAdGW7QDJiU"}
             
             import random
-            a=list(d.values())
+            a=list(song.values())
             
             e.say("playing a song for you...")
             e.runAndWait()
