@@ -12,7 +12,7 @@ def listen_voice(duration=3, mic_index=9):
     device_info = sd.query_devices(mic_index, "input")
     fs = int(device_info["default_samplerate"])
 
-    print("Ab Boliye (3 seconds)...")
+    print("LISTENING...")
     recording = sd.rec(
         int(duration * fs),
         samplerate=fs,
@@ -41,7 +41,7 @@ def listen_voice(duration=3, mic_index=9):
         text = recognizer.recognize_google(audio_data, language="en-IN")
         return text
     except sr.UnknownValueError:
-        print("Aawaz samajh nahi aayi.")
+        print("sorry, did'nt hear that...")
         return ""
     except sr.RequestError as e:
         print(f"Internet Error: {e}")
