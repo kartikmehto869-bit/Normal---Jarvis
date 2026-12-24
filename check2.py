@@ -5,7 +5,7 @@ import sounddevice as sd
 import speech_recognition as sr
 
 
-def listen_voice(duration=3, mic_index=9):
+def listen_voice(duration=4, mic_index=9):
     recognizer = sr.Recognizer()
 
     # Device ka sahi default sample rate (aksar 48000 Hz) automatically lena
@@ -41,11 +41,17 @@ def listen_voice(duration=3, mic_index=9):
         text = recognizer.recognize_google(audio_data, language="en-IN")
         return text
     except sr.UnknownValueError:
-        print("sorry, did'nt hear that...")
         return ""
     except sr.RequestError as e:
-        print(f"Internet Error: {e}")
-        return ""
+        
+        return "internet error"
+
+def Listen (a=None):
+    import soundcorrection as ai
+    if a ==None:
+        a=listen_voice()
+    return(ai.ask_jarvis(a))
+
 
 
 

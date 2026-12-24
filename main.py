@@ -20,7 +20,7 @@ class Jarvis :
     def process_command(self):
        
         c=self.listen()
-        if c=="hello" or c=="Hello Jarvis":
+        if c=="hello" or c in ['jarvis' , 'javis', 'hey javis','hey jarvis','service','hey service','hello jarvis']:
             return("hey jarvis")
         elif c=="open youtube":
             return("opening youtube ...")
@@ -28,15 +28,22 @@ class Jarvis :
             return("opening google...")
         elif c=="play a song":
             return("song")
+        elif c=='':
+            return "did'nt hear that"
+        elif c=='internet error':
+            return("connection failed")
         else:
-            return("sorry ! , I Can't do this right now...")
+            from check2 import Listen
+            m=Listen()
+            return m
+            
 
     
     def Intro(self):
         import pyttsx3
         e=pyttsx3.init('sapi5')
         e.setProperty('rate', 145)
-        e.say(" JARVIS VERSION 1.001 , HOW MAY I HELP YOU ")
+        e.say(f" JARVIS VERSION {self.version} ")
         e.runAndWait()
    
     
@@ -77,13 +84,24 @@ class Jarvis :
             e.runAndWait()
             del e
             webbrowser.open(random.choice(a))
-
-        
-        else :
-            e.say("sorry ! unable to take action ...")
+        elif "connection failed"==command:
+            e.say("internet error , try after some time ...")
+            e.runAndWait()
+            del e
+        elif "did'nt hear that":
+            e.say("sorry , try to ask again... ")
             e.runAndWait()
             del e
             return(self.execution())
+        
+        else :
+            e.say("sorry, unable to answer now ")
+            e.runAndWait()
+            
+            del e
+
+            
+            
            
         
 
