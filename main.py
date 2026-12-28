@@ -32,10 +32,12 @@ class Jarvis :
             return "did'nt hear that"
         elif c=='internet error':
             return("connection failed")
+        elif c=="who are you":
+            return("intro")
         else:
-            from check2 import Listen
-            m=Listen()
-            return m
+            import soundcorrection as s 
+            
+            return (s.text_correction(c))
             
 
     
@@ -53,7 +55,7 @@ class Jarvis :
         e=pyttsx3.init('sapi5')
         e.setProperty('rate', 145)
                    
-        command=self.process_command().strip(" ")
+        command=(self.process_command()).strip(" ")
         if "opening youtube" in command:
             e.say("opening youtube...")
             e.runAndWait( )
@@ -67,6 +69,11 @@ class Jarvis :
             return(webbrowser.open("https://www.google.com"))
         elif  "hello" == command or "hey jarvis"== command:
             e.say("HEY how can i help you ... ")
+            e.runAndWait()
+            del e
+            return(self.execution())
+        elif "intro"==command:
+            e.say(f"I am KM Jarvis version {self.version} my developer is KARTIK")
             e.runAndWait()
             del e
             return(self.execution())
@@ -88,17 +95,18 @@ class Jarvis :
             e.say("internet error , try after some time ...")
             e.runAndWait()
             del e
-        elif "did'nt hear that":
+        elif "did'nt hear that"==command:
             e.say("sorry , try to ask again... ")
             e.runAndWait()
             del e
             return(self.execution())
         
         else :
-            e.say("sorry, unable to answer now ")
+            import ai_handle as  A
+            e.say(A.ask_jarvis(command))
             e.runAndWait()
-            
             del e
+            return(self.execution())
 
             
             
