@@ -1,0 +1,9 @@
+# These are the basic tools or modules required in my project
+numpy
+sounddevice
+SpeechRecognition               # these are for listening input method
+
+pysttx3                         # for audio output method
+google-genai                    # for  ai answers handling  method
+python-dotenv                   # for safe privacy encryption
+# A stable internet connection is required for running  some required tools and modules properly
